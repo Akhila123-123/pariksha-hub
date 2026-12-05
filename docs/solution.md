@@ -55,7 +55,6 @@ Payments, allocation, admit cards and scoring each own a Postgres schema. All sc
 | 3, 5, 6, 8, 9, 11 to 18 | Not built | | |
 
 ## Known bugs and limitations
-- The allocation seed gave a different result hash between two environments; cause not yet found.
 - `seat.allocated` is published directly by a command, without an outbox.
 - Events published before the listener has first created its queue are lost.
 - The listener acknowledges without waiting for the broker to confirm the new job, so a crash can lose it.

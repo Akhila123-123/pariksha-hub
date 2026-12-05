@@ -21,7 +21,12 @@ export function makeData(seed: number, n: number) {
   }
   const applicants: Applicant[] = [];
   for (let i = 1; i <= n; i++) {
-    const prefs = [...districts].sort(() => r() - 0.5).slice(0, 3);
+        const shuffled = [...districts];
+    for (let j = shuffled.length - 1; j > 0; j--) {
+      const k = Math.floor(r() * (j + 1));
+      [shuffled[j], shuffled[k]] = [shuffled[k], shuffled[j]];
+    }
+    const prefs = shuffled.slice(0, 3);
     applicants.push({
       id: `APP${String(i).padStart(5, "0")}`,
       prefs,
