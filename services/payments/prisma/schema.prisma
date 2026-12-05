@@ -21,3 +21,15 @@ model FeeCharge {
   paymentId   String
   createdAt   DateTime @default(now())
 }
+model OutboxEvent {
+  id          String    @id @default(uuid())
+  type        String
+  payload     Json
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+}
+
+model ProcessedMessage {
+  messageId   String   @id
+  processedAt DateTime @default(now())
+}

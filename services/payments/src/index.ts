@@ -41,11 +41,21 @@ app.post("/callback", async (req, res) => {
     return;
   }
   try {
-    await prisma.$transaction([
+        await prisma.$transaction([
       prisma.feeCharge.create({
         data: { applicantId: payment.applicantId, paymentId },
       }),
       prisma.payment.update({ where: { id: paymentId }, data: { status: "SUCCESS" } }),
+      prisma.outboxEvent.create({
+        data: {
+          type: "payment.succeeded",
+          payload: {
+            paymentId,
+            applicantId: payment.applicantId,
+            amountPaise: payment.amountPaise,
+          },
+        },
+      }),
     ]);
     res.json({ result: "applied" });
   } catch (e: any) {
