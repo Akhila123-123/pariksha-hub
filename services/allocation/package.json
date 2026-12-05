@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx --test test/allocate.test.ts",
+    "test": "tsx --test test/allocate.test.ts test/random.test.ts",
     "seed": "tsx src/seed.ts",
     "allocate": "tsx src/run.ts"
   },
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "fast-check": "^4.11.0",
     "prisma": "^6.19.3",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
