@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Pariksha Payments API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3001
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: ok
+  /pay:
+    post:
+      summary: Create a pending payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [applicantId]
+              properties:
+                applicantId: { type: string }
+      responses:
+        "201": { description: Payment created }
+        "400": { description: applicantId missing }
+  /payments/{id}:
+    get:
+      summary: Get a payment
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Payment }
+        "404": { description: Not found }
+  /callback:
+    post:
+      summary: Gateway callback (may repeat or arrive late)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paymentId, status]
+              properties:
+                paymentId: { type: string }
+                status: { type: string, enum: [SUCCESS] }
+      responses:
+        "200":
+          description: "result is applied, duplicate_ignored or duplicate_payment_flagged_for_refund"
+        "400": { description: Bad request }
+        "404": { description: Unknown payment }
+  /applicants/{id}/charges:
+    get:
+      summary: Number of fee charges for an applicant (must never exceed 1)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "{ applicantId, count }" }
