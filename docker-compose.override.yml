@@ -1,0 +1,17 @@
+services:
+  allocation:
+    environment:
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  admitcards-listener:
+    build: ./services/admitcards
+    restart: unless-stopped
+    command: ["sh", "-c", "sleep 5 && npx tsx src/listener.ts"]
+    environment:
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy

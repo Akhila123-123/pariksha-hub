@@ -6,16 +6,19 @@
   "scripts": {
     "test": "tsx --test test/allocate.test.ts test/random.test.ts",
     "seed": "tsx src/seed.ts",
-    "allocate": "tsx src/run.ts"
+    "allocate": "tsx src/run.ts",
+    "publish": "tsx src/publish.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@prisma/client": "^6.19.3"
+    "@prisma/client": "^6.19.3",
+    "amqplib": "^2.4.3"
   },
   "devDependencies": {
+    "@types/amqplib": "^0.10.8",
     "@types/node": "^26.6.11",
     "fast-check": "^4.11.0",
     "prisma": "^6.19.3",
