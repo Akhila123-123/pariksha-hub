@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Centre {
+  id          String @id
+  district    String
+  seats       Int
+  groundSeats Int
+}
+
+model Applicant {
+  id               String   @id
+  pref1            String
+  pref2            String
+  pref3            String
+  appliedAt        DateTime
+  needsGroundFloor Boolean  @default(false)
+}
+
+model Allocation {
+  applicantId String  @id
+  centreId    String
+  groundFloor Boolean
+  round       Int
+}
