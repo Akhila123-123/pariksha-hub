@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdmitCard {
+  applicantId String   @id
+  centreId    String
+  objectKey   String
+  status      String   @default("DONE")
+  attempts    Int      @default(1)
+  generatedAt DateTime @default(now())
+}
