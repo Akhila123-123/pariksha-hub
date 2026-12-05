@@ -49,3 +49,10 @@ model MarkChange {
   reason     String
   createdAt  DateTime @default(now())
 }
+model Chunk {
+  uploadId String
+  index    Int
+  sheets   Json
+
+  @@id([uploadId, index])
+}

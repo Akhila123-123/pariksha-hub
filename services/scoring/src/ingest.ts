@@ -8,9 +8,19 @@ export type SheetInput = {
   answers: Record<string, string | null>;
 };
 
+// Same content gives the same text, whatever order object keys are in.
+function canonical(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+  if (v !== null && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    return `{${Object.keys(o).sort().map((k) => `${JSON.stringify(k)}:${canonical(o[k])}`).join(",")}}`;
+  }
+  return JSON.stringify(v);
+}
+
 export function batchHash(sheets: SheetInput[]): string {
   const sorted = [...sheets].sort((a, b) => a.id.localeCompare(b.id));
-  return createHash("sha256").update(JSON.stringify(sorted)).digest("hex");
+  return createHash("sha256").update(canonical(sorted)).digest("hex");
 }
 
 // Returns "stored" the first time and "duplicate" if the same content arrives again.

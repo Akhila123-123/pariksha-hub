@@ -50,7 +50,7 @@ Payments, allocation, admit cards and scoring each own a Postgres schema. All sc
 | 1 Payment callbacks | Partial | Repeated and late callbacks give one charge | Gateway timeout, status query, gateway simulator; "an hour late" is a 2 second wait |
 | 2 Allocation | Partial | 300 applicants, no overfill, identical rerun, random tests | 9 lakh, scribes, shifts |
 | 4 Worker killed | Partial | 1000 cards, worker killed, no gaps or duplicates | 9 lakh |
-| 7 Hub upload | Partial | Duplicate batch stored once | Resuming a broken upload |
+| | 7 Hub upload | Partial | Interrupted upload resumes with only missing chunks; duplicate batch stored once | Runs as a command, not over a network; no real link failure | | Partial | Duplicate batch stored once | Resuming a broken upload |
 | 10 Revised key | Partial | Rescoring with recorded reasons | Normalisation, candidate view |
 | 3, 5, 6, 8, 9, 11 to 18 | Not built | | |
 
