@@ -14,3 +14,10 @@ model Payment {
   status      String   @default("PENDING")
   createdAt   DateTime @default(now())
 }
+
+model FeeCharge {
+  id          String   @id @default(uuid())
+  applicantId String   @unique
+  paymentId   String
+  createdAt   DateTime @default(now())
+}
