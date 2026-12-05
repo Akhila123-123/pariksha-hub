@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Batch {
+  hash       String   @id
+  hubId      String
+  sheetCount Int
+  createdAt  DateTime @default(now())
+}
+
+model Sheet {
+  id          String   @id
+  batchHash   String
+  candidateId String
+  answers     Json
+  imageKey    String
+  createdAt   DateTime @default(now())
+}
+
+model AnswerKey {
+  version   Int      @id
+  key       Json
+  dropped   Json
+  createdAt DateTime @default(now())
+}
+
+model Mark {
+  sheetId    String   @id
+  keyVersion Int
+  score      Float
+  correct    Int
+  wrong      Int
+  updatedAt  DateTime @updatedAt
+}
+
+model MarkChange {
+  id         String   @id @default(uuid())
+  sheetId    String
+  fromKey    Int?
+  toKey      Int
+  oldScore   Float?
+  newScore   Float
+  reason     String
+  createdAt  DateTime @default(now())
+}
