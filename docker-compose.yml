@@ -62,5 +62,45 @@ services:
       objectstore:
         condition: service_started
 
+  payments-api:
+    build: ./services/payments
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: "postgresql://pariksha:pariksha@postgres:5432/pariksha?schema=payments"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  payments-publisher:
+    build: ./services/payments
+    restart: unless-stopped
+    command: ["sh", "-c", "sleep 15 && npx tsx src/publisher.ts"]
+    environment:
+      DATABASE_URL: "postgresql://pariksha:pariksha@postgres:5432/pariksha?schema=payments"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  payments-consumer:
+    build: ./services/payments
+    restart: unless-stopped
+    command: ["sh", "-c", "sleep 15 && npx tsx src/consumer.ts"]
+    environment:
+      DATABASE_URL: "postgresql://pariksha:pariksha@postgres:5432/pariksha?schema=payments"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
 volumes:
   pgdata:
