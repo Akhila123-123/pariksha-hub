@@ -67,3 +67,6 @@ Payments, allocation, admit cards and scoring each own a Postgres schema. All sc
 
 ## AI use
 An AI assistant (Claude) proposed the design and wrote much of the code, configuration and this document. I ran the code on my machine and checked it with unit tests, randomly generated allocation tests, the scenario runner and a worker kill test.
+
+## Scenario runner limitation
+The runner in scenarios/ depends on local installs and .env files, so it may fail on a fresh clone. Scoring can be checked with Docker: docker compose exec scoring npm test
