@@ -102,5 +102,23 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  allocation:
+    build: ./services/allocation
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://pariksha:pariksha@postgres:5432/pariksha?schema=allocation"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  scoring:
+    build: ./services/scoring
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://pariksha:pariksha@postgres:5432/pariksha?schema=scoring"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:
